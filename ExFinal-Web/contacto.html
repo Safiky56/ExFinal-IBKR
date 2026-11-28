@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacto &amp; Formulario Oficial — Interactive Brokers (IBKR)</title>
+  <meta name="description" content="Canales oficiales de contacto Interactive Brokers: formulario validado, Google Forms, WhatsApp directo (+591 69710419) y redes sociales." />
+  <link rel="icon" type="image/png" href="https://s3-symbol-logo.tradingview.com/interactive-brokers-group--600.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-red-500/30 selection:text-red-200">
+
+  <!-- Toast Global -->
+  <div id="ibkr-toast" role="status" aria-live="polite" class="fixed bottom-6 left-4 right-4 sm:right-auto sm:left-6 z-50 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 ibkr-surface px-5 py-4 rounded-2xl flex items-center gap-3.5 sm:max-w-sm">
+    <span class="relative flex h-3 w-3 shrink-0">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-3 w-3 bg-red-600"></span>
+    </span>
+    <div>
+      <p id="ibkr-toast-title" class="text-[11px] font-mono-tech font-bold uppercase tracking-wider text-red-500">Interactive Brokers</p>
+      <p id="ibkr-toast-msg" class="text-xs sm:text-sm font-semibold ibkr-text-primary mt-0.5">Notificación</p>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div class="sticky top-0 z-40">
+    <div class="marquee-bar">
+      <marquee behavior="scroll" direction="left" scrollamount="5" onmouseover="this.stop();" onmouseout="this.start();">
+        <span class="mx-6"><strong class="text-emerald-400">ATENCIÓN DIRECTA WHATSAPP:</strong> +591 69710419</span>
+        <span class="mx-6"><strong>MESA DE SOPORTE GLOBAL IBKR</strong> 24/5 EN ESPAÑOL E INGLÉS</span>
+        <span class="mx-6"><strong class="text-amber-400">FORMULARIO OFICIAL GOOGLE FORMS</strong> RESPUESTA DIRECTA Y SEGURA</span>
+        <span class="mx-6"><strong>ASESORÍA EN ACCIONES, ETFs S&amp;P 500 &amp; QQQ</strong></span>
+      </marquee>
+    </div>
+
+    <header id="main-navbar" class="ibkr-navbar">
+      <div class="navbar-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-3 shrink-0">
+          <img src="https://s3-symbol-logo.tradingview.com/interactive-brokers-group--600.png" alt="Interactive Brokers Logo" class="w-10 h-10 rounded-xl object-cover shadow-lg shadow-red-600/20 border border-white/15 bg-white" />
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-black text-base sm:text-lg tracking-tight ibkr-text-primary">Interactive<span class="text-red-500">Brokers</span></span>
+              <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono-tech font-bold rounded bg-red-500/15 text-red-500 border border-red-500/25">IBKR</span>
+            </div>
+            <p class="text-[10px] font-mono-tech ibkr-text-muted hidden sm:block">CONTACTO • MESA DE ASESORÍA</p>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-7 text-xs font-semibold tracking-wide" aria-label="Navegación principal">
+          <a href="index.html" class="nav-link-item">Inicio</a>
+          <a href="servicios.html" class="nav-link-item">Servicios</a>
+          <a href="acciones.html" class="nav-link-item">Acciones</a>
+          <a href="noticias.html" class="nav-link-item">Noticias</a>
+          <a href="contacto.html" class="nav-link-item active">Contacto</a>
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <button type="button" data-theme-toggle class="px-3 py-2 rounded-xl ibkr-surface-2 text-xs font-semibold ibkr-text-primary flex items-center gap-1.5 hover:border-red-500/40 transition">
+            <span data-theme-icon>☀️</span>
+            <span class="hidden md:inline" data-theme-label>Modo Claro</span>
+          </button>
+          <a href="https://wa.me/59169710419?text=Hola,%20deseo%20comunicarme%20con%20un%20asesor." target="_blank" rel="noopener" class="hidden sm:inline-flex btn-ibkr px-4 py-2 rounded-xl text-xs font-bold">WhatsApp Directo</a>
+          <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-xl ibkr-surface-2 ibkr-text-primary" aria-label="Abrir menú móvil" aria-expanded="false">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden lg:hidden border-t ibkr-border px-4 py-4 space-y-2 ibkr-surface">
+        <a href="index.html" class="block px-3.5 py-2.5 rounded-xl ibkr-text-secondary font-semibold text-sm">Inicio</a>
+        <a href="servicios.html" class="block px-3.5 py-2.5 rounded-xl ibkr-text-secondary font-semibold text-sm">Servicios &amp; Tasas</a>
+        <a href="acciones.html" class="block px-3.5 py-2.5 rounded-xl ibkr-text-secondary font-semibold text-sm">Acciones &amp; Productos</a>
+        <a href="noticias.html" class="block px-3.5 py-2.5 rounded-xl ibkr-text-secondary font-semibold text-sm">Noticias</a>
+        <a href="contacto.html" class="block px-3.5 py-2.5 rounded-xl bg-red-500/15 text-red-500 font-bold text-sm">Contacto</a>
+      </div>
+    </header>
+  </div>
+
+  <main class="flex-1">
+    <!-- CENTRO DE CONTACTO CON FONDO ATMOSFÉRICO Y GOOGLE FORM OFICIAL INCRUSTADO -->
+    <section class="relative overflow-hidden py-12 lg:py-16">
+      <div aria-hidden="true" class="section-backdrop-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=80"
+          alt=""
+          onerror="this.style.display='none'"
+          class="section-backdrop-img"
+        />
+        <div class="absolute inset-0 bg-gradient-to-tr from-red-950/40 via-transparent to-emerald-950/30"></div>
+        <div class="section-backdrop-fade"></div>
+      </div>
+      <div class="pointer-events-none absolute -top-24 left-1/3 w-[30rem] h-[30rem] bg-red-600/15 rounded-full blur-[130px]"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="max-w-3xl mb-10">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full ibkr-surface text-xs font-mono-tech text-red-500 font-bold">
+            CENTRO DE CONTACTO • GOOGLE FORMS &amp; WHATSAPP DIRECTO
+          </span>
+          <h1 class="mt-4 text-3xl sm:text-5xl font-black ibkr-text-primary">
+            Canales Oficiales de Atención
+          </h1>
+          <p class="mt-3 text-sm sm:text-base ibkr-text-secondary">
+            Completa nuestro formulario oficial conectado directamente a <strong>Google Forms</strong> para registrar tu consulta en nuestra base de respuestas, o escríbenos al instante por <strong>WhatsApp</strong>.
+          </p>
+        </div>
+
+        <!-- Contenedor Principal de 2 Columnas -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- COLUMNA IZQUIERDA: WhatsApp + Datos de Contacto & Redes + Métricas + Video -->
+          <aside class="lg:col-span-5 space-y-6" aria-label="Canales de atención y redes sociales">
+            <!-- Tarjeta Destacada de WhatsApp (+591 69710419) -->
+            <div class="ibkr-surface rounded-3xl p-6 sm:p-7 border-emerald-500/35 relative overflow-hidden">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-lg shadow-emerald-600/30">
+                  <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.47 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.63a11.94 11.94 0 005.83 1.49h.01c6.59 0 11.96-5.36 11.96-11.96 0-3.19-1.24-6.19-3.51-8.42zM12.07 21.8h-.01a9.86 9.86 0 01-5.02-1.37l-.36-.21-3.7.97.99-3.6-.23-.37a9.83 9.83 0 01-1.51-5.26c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.81 9.81 0 012.89 6.98c0 5.45-4.43 9.83-9.91 9.83zm5.41-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+                </div>
+                <div>
+                  <span class="text-[11px] font-mono-tech uppercase tracking-wider text-emerald-400 font-bold">Click-to-Chat Inmediato</span>
+                  <h2 class="text-xl font-black ibkr-text-primary">WhatsApp +591 69710419</h2>
+                </div>
+              </div>
+
+              <p class="text-xs sm:text-sm ibkr-text-secondary leading-relaxed mb-4">
+                Si prefieres atención directa en tiempo real, elige el motivo de tu mensaje para iniciar un chat al instante:
+              </p>
+
+              <div class="space-y-2.5">
+                <a href="https://wa.me/59169710419?text=Hola,%20quiero%20asesor%C3%ADa%20para%20abrir%20una%20cuenta%20en%20Interactive%20Brokers." target="_blank" rel="noopener" class="block w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs text-center transition">
+                  💬 Consultar Apertura de Cuenta IBKR
+                </a>
+                <a href="https://wa.me/59169710419?text=Hola,%20quisiera%20informaci%C3%B3n%20sobre%20comisiones,%20S%26P%20500%20y%20QQQ%20en%20Interactive%20Brokers." target="_blank" rel="noopener" class="block w-full py-2.5 px-4 rounded-xl ibkr-surface-2 hover:border-emerald-500/50 ibkr-text-primary font-semibold text-xs text-center transition">
+                  📈 Dudas sobre S&amp;P 500, QQQ y Tarifas
+                </a>
+                <a href="https://wa.me/59169710419?text=Hola,%20necesito%20ayuda%20con%20fondeo%20y%20verificaci%C3%B3n%20de%20cuenta%20IBKR." target="_blank" rel="noopener" class="block w-full py-2.5 px-4 rounded-xl ibkr-surface-2 hover:border-emerald-500/50 ibkr-text-primary font-semibold text-xs text-center transition">
+                  🏦 Soporte de Fondeo y Transferencias
+                </a>
+              </div>
+            </div>
+
+            <!-- Datos de Contacto y Redes Sociales -->
+            <div class="ibkr-surface rounded-3xl p-6 space-y-4">
+              <div>
+                <span class="text-[11px] font-mono-tech uppercase tracking-wider text-red-500 font-bold">Información Institucional</span>
+                <h3 class="text-lg font-black ibkr-text-primary mt-0.5">Datos de Contacto &amp; Redes</h3>
+              </div>
+              <ul class="space-y-2.5 text-xs sm:text-sm ibkr-text-secondary">
+                <li class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2 pb-2 border-b ibkr-border">
+                  <span class="ibkr-text-muted">Correo de Asesoría</span>
+                  <a href="mailto:soporte.ibkr@mercados-globales.com" class="font-mono-tech font-semibold ibkr-text-primary hover:text-red-500 break-all">soporte.ibkr@mercados-globales.com</a>
+                </li>
+                <li class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2 pb-2 border-b ibkr-border">
+                  <span class="ibkr-text-muted">Teléfono / WhatsApp</span>
+                  <a href="tel:+59169710419" class="font-mono-tech font-semibold text-emerald-400 hover:underline">+591 69710419</a>
+                </li>
+                <li class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2 pb-2 border-b ibkr-border">
+                  <span class="ibkr-text-muted">Horario de Mesa</span>
+                  <span class="font-mono-tech ibkr-text-primary">Lun – Vie • 08:00 – 20:00</span>
+                </li>
+                <li class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2">
+                  <span class="ibkr-text-muted">Sede Corporativa Ref.</span>
+                  <span class="ibkr-text-primary font-semibold">Greenwich, CT (EE. UU.)</span>
+                </li>
+              </ul>
+
+              <div class="pt-1">
+                <p class="text-[11px] font-mono-tech uppercase tracking-wider ibkr-text-muted mb-2.5">Redes Sociales Oficiales IBKR</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-bold">
+                  <a href="https://www.linkedin.com/company/interactive-brokers/" target="_blank" rel="noopener" class="py-2 px-3 rounded-xl ibkr-surface-2 hover:border-red-500/50 text-center ibkr-text-primary transition">LinkedIn ↗</a>
+                  <a href="https://x.com/IBKR" target="_blank" rel="noopener" class="py-2 px-3 rounded-xl ibkr-surface-2 hover:border-red-500/50 text-center ibkr-text-primary transition">X / Twitter ↗</a>
+                  <a href="https://www.youtube.com/@InteractiveBrokers" target="_blank" rel="noopener" class="py-2 px-3 rounded-xl ibkr-surface-2 hover:border-red-500/50 text-center ibkr-text-primary transition">YouTube ↗</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bloques de Métricas de Atención -->
+            <div class="grid grid-cols-2 gap-4">
+              <div class="ibkr-surface rounded-2xl p-4">
+                <span class="text-2xl font-black font-mono-tech text-emerald-400">&lt; 15m</span>
+                <p class="text-xs ibkr-text-secondary mt-1">Respuesta promedio por WhatsApp</p>
+              </div>
+              <div class="ibkr-surface rounded-2xl p-4">
+                <span class="text-2xl font-black font-mono-tech text-red-500">24/5</span>
+                <p class="text-xs ibkr-text-secondary mt-1">Cobertura en sesiones bursátiles</p>
+              </div>
+            </div>
+
+            <!-- Video de Bienvenida y Soporte -->
+            <div class="ibkr-surface rounded-3xl p-4">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs font-mono-tech font-bold ibkr-text-primary">VIDEO • GUÍA DE ONBOARDING</span>
+                <span class="text-[10px] font-mono-tech text-emerald-400">PASO A PASO</span>
+              </div>
+              <video data-ibkr-video="qqq" data-video-title="Onboarding & Asesoría Interactive Brokers" controls autoplay muted loop playsinline class="w-full rounded-2xl aspect-video bg-slate-950 border ibkr-border"></video>
+            </div>
+          </aside>
+
+          <!-- COLUMNA DERECHA: FORMULARIO VALIDADO JS + GOOGLE FORMS OFICIAL -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Formulario Rápido Validado con JavaScript -->
+            <div class="ibkr-surface rounded-3xl p-6 sm:p-7 shadow-2xl">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <span class="text-[11px] font-mono-tech uppercase tracking-wider text-red-500 font-bold">Validación Instantánea JS</span>
+                  <h2 class="text-lg sm:text-xl font-black ibkr-text-primary">Solicitud Rápida de Asesoría</h2>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-400 text-[10px] font-mono-tech font-bold">RESPUESTA INMEDIATA</span>
+              </div>
+
+              <!-- Alerta Dinámica de Retroalimentación -->
+              <div id="contact-form-alert" class="hidden mb-4 rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium border" role="alert" aria-live="polite"></div>
+
+              <form id="ibkr-contact-form" novalidate class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="contact-name" class="block text-xs font-semibold ibkr-text-primary mb-1.5">Nombre Completo *</label>
+                    <input id="contact-name" name="name" type="text" required placeholder="Ej. Carlos Mendoza" class="w-full px-3.5 py-2.5 rounded-xl ibkr-surface-2 ibkr-text-primary text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
+                  </div>
+                  <div>
+                    <label for="contact-email" class="block text-xs font-semibold ibkr-text-primary mb-1.5">Correo Electrónico *</label>
+                    <input id="contact-email" name="email" type="email" required placeholder="correo@ejemplo.com" class="w-full px-3.5 py-2.5 rounded-xl ibkr-surface-2 ibkr-text-primary text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="contact-topic" class="block text-xs font-semibold ibkr-text-primary mb-1.5">Tema de Consulta *</label>
+                    <select id="contact-topic" name="topic" required class="w-full px-3.5 py-2.5 rounded-xl ibkr-surface-2 ibkr-text-primary text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-500">
+                      <option value="">Selecciona una opción...</option>
+                      <option value="apertura">Apertura de Cuenta IBKR</option>
+                      <option value="etfs">Inversión en S&amp;P 500 y QQQ</option>
+                      <option value="tarifas">Comisiones y Margen</option>
+                      <option value="soporte">Soporte Técnico / Fondeo</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="contact-phone" class="block text-xs font-semibold ibkr-text-primary mb-1.5">Teléfono / WhatsApp (opcional)</label>
+                    <input id="contact-phone" name="phone" type="tel" placeholder="+591 69710419" class="w-full px-3.5 py-2.5 rounded-xl ibkr-surface-2 ibkr-text-primary text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="contact-message" class="block text-xs font-semibold ibkr-text-primary mb-1.5">Mensaje o Consulta *</label>
+                  <textarea id="contact-message" name="message" rows="3" required placeholder="Describe tu consulta sobre Interactive Brokers..." class="w-full px-3.5 py-2.5 rounded-xl ibkr-surface-2 ibkr-text-primary text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-500"></textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <span class="text-[11px] font-mono-tech ibkr-text-muted">Campos con * obligatorios • Validación en tiempo real</span>
+                  <button type="submit" class="btn-ibkr px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider">
+                    Enviar Consulta Validada →
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Marco Google Forms Oficial -->
+            <div class="ibkr-surface rounded-3xl overflow-hidden shadow-2xl">
+              <!-- Cabecera Corporativa Estilizada del Marco Google Forms -->
+              <div class="px-6 py-4 ibkr-surface-2 border-b ibkr-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-red-500/15 text-red-500 flex items-center justify-center font-bold border border-red-500/25">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <h2 class="text-sm sm:text-base font-black ibkr-text-primary">Formulario Oficial de Contacto</h2>
+                      <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] font-mono-tech font-bold">EN LÍNEA</span>
+                    </div>
+                    <p class="text-[11px] font-mono-tech ibkr-text-muted">Conectado a Google Forms • Respuesta directa en Google Sheets</p>
+                  </div>
+                </div>
+
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSco6uGdSi4EwVxgm_J3e8J4Vbvxnz1N0xLCyoOXmwORmo6Dmg/viewform" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl ibkr-surface hover:border-red-500/50 text-xs font-bold ibkr-text-primary text-center transition shrink-0">
+                  Abrir aparte ↗
+                </a>
+              </div>
+
+              <!-- Barra Informativa Superior -->
+              <div class="px-6 py-3 bg-gradient-to-r from-red-600/10 via-transparent to-emerald-600/10 border-b ibkr-border flex items-center justify-between text-[11px] font-mono-tech ibkr-text-secondary">
+                <span>🔒 Tus respuestas se guardan directamente en nuestro Google Forms oficial</span>
+                <span class="hidden sm:inline text-emerald-400 font-bold">SSL VERIFICADO</span>
+              </div>
+
+              <!-- Marco Limpio para el Iframe Fijo de Google Forms -->
+              <div class="p-3 sm:p-5 bg-slate-900/40">
+                <div class="rounded-2xl overflow-hidden border ibkr-border bg-white shadow-inner">
+                  <iframe
+                    src="https://docs.google.com/forms/d/e/1FAIpQLSco6uGdSi4EwVxgm_J3e8J4Vbvxnz1N0xLCyoOXmwORmo6Dmg/viewform?embedded=true"
+                    title="Formulario Oficial de Contacto Interactive Brokers"
+                    class="w-full h-[540px] sm:h-[680px] border-0"
+                    loading="lazy">
+                    Cargando formulario oficial de Google Forms...
+                  </iframe>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Acordeón de Soporte -->
+        <div class="max-w-4xl mx-auto mt-14 space-y-3" data-accordion-group>
+          <div class="accordion-item ibkr-surface rounded-2xl overflow-hidden">
+            <button type="button" class="accordion-trigger w-full px-6 py-4 flex items-center justify-between text-left font-bold text-sm sm:text-base ibkr-text-primary" aria-expanded="false">
+              <span>¿A dónde llegan los datos enviados desde el formulario de Google?</span>
+              <span class="accordion-chevron text-red-500 text-lg">▾</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <div class="px-6 pb-5 text-xs sm:text-sm ibkr-text-secondary leading-relaxed">
+                  Cada envío realizado en el formulario incrustado se almacena automáticamente en la pestaña de <strong>Respuestas de Google Forms</strong> (y su hoja vinculada de Google Sheets) del propietario del sitio.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item ibkr-surface rounded-2xl overflow-hidden">
+            <button type="button" class="accordion-trigger w-full px-6 py-4 flex items-center justify-between text-left font-bold text-sm sm:text-base ibkr-text-primary" aria-expanded="false">
+              <span>¿El botón de WhatsApp conecta directamente al número +591 69710419?</span>
+              <span class="accordion-chevron text-red-500 text-lg">▾</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <div class="px-6 pb-5 text-xs sm:text-sm ibkr-text-secondary leading-relaxed">
+                  Sí, tanto los botones rápidos de esta sección como el botón flotante en todas las páginas enlazan vía API oficial <code>wa.me/59169710419</code> con mensajes predefinidos para agilizar la atención.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t ibkr-border py-10 ibkr-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs ibkr-text-secondary">
+      <div>
+        <p class="font-bold ibkr-text-primary">Interactive Brokers — Contacto &amp; Atención Directa</p>
+        <p class="mt-1 ibkr-text-muted">WhatsApp Directo: +591 69710419 • Formulario Oficial Google Forms</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 font-semibold">
+        <a href="index.html" class="hover:text-red-500">Inicio</a>
+        <a href="servicios.html" class="hover:text-red-500">Servicios</a>
+        <a href="acciones.html" class="hover:text-red-500">Acciones</a>
+        <a href="noticias.html" class="hover:text-red-500">Noticias</a>
+        <a href="contacto.html" class="hover:text-red-500">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Global -->
+  <div id="ibkr-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" aria-hidden="true" role="dialog" aria-modal="true">
+    <div data-close-modal class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-lg max-h-[90vh] overflow-y-auto ibkr-surface rounded-3xl p-6 sm:p-7 shadow-2xl z-10">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <span id="modal-badge" class="text-[10px] font-mono-tech font-bold uppercase tracking-widest text-red-500">INTERACTIVE BROKERS</span>
+          <h3 id="modal-title" class="text-xl font-black ibkr-text-primary mt-1">Modal</h3>
+        </div>
+        <button type="button" data-close-modal class="w-9 h-9 rounded-xl ibkr-surface-2 ibkr-text-primary font-bold">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <a href="https://wa.me/59169710419?text=Hola,%20me%20comunico%20desde%20la%20p%C3%A1gina%20de%20contacto%20de%20Interactive%20Brokers." target="_blank" rel="noopener" class="whatsapp-float flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-3 rounded-full font-bold text-xs sm:text-sm" aria-label="Chatear por WhatsApp al +591 69710419">
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.47 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.63a11.94 11.94 0 005.83 1.49h.01c6.59 0 11.96-5.36 11.96-11.96 0-3.19-1.24-6.19-3.51-8.42zM12.07 21.8h-.01a9.86 9.86 0 01-5.02-1.37l-.36-.21-3.7.97.99-3.6-.23-.37a9.83 9.83 0 01-1.51-5.26c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.81 9.81 0 012.89 6.98c0 5.45-4.43 9.83-9.91 9.83zm5.41-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+    <span class="hidden sm:inline">WhatsApp +591 69710419</span>
+  </a>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

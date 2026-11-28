@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acciones &amp; Productos Globales — Interactive Brokers (IBKR)</title>
+  <meta name="description" content="Catálogo interactivo de acciones, ETFs (SPY, QQQ), bonos y futuros operables en Interactive Brokers con fichas en modal y tarjetas 3D." />
+  <link rel="icon" type="image/png" href="https://s3-symbol-logo.tradingview.com/interactive-brokers-group--600.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-red-500/30 selection:text-red-200">
+
+  <!-- Toast Global -->
+  <div id="ibkr-toast" role="status" aria-live="polite" class="fixed bottom-6 left-4 right-4 sm:right-auto sm:left-6 z-50 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 ibkr-surface px-5 py-4 rounded-2xl flex items-center gap-3.5 sm:max-w-sm">
+    <span class="relative flex h-3 w-3 shrink-0">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-3 w-3 bg-red-600"></span>
+    </span>
+    <div>
+      <p id="ibkr-toast-title" class="text-[11px] font-mono-tech font-bold uppercase tracking-wider text-red-500">Interactive Brokers</p>
+      <p id="ibkr-toast-msg" class="text-xs sm:text-sm font-semibold ibkr-text-primary mt-0.5">Notificación</p>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div class="sticky top-0 z-40">
+    <div class="marquee-bar">
+      <marquee behavior="scroll" direction="left" scrollamount="5" onmouseover="this.stop();" onmouseout="this.start();">
+        <span class="mx-6"><strong>AAPL</strong> $234.10 (+0.92%)</span>
+        <span class="mx-6"><strong>NVDA</strong> $142.65 (+3.04%)</span>
+        <span class="mx-6"><strong>MSFT</strong> $428.50 (+1.15%)</span>
+        <span class="mx-6"><strong class="text-cyan-400">QQQ</strong> $514.82 (+2.18%)</span>
+        <span class="mx-6"><strong class="text-emerald-400">SPY</strong> $596.90 (+1.42%)</span>
+        <span class="mx-6"><strong class="text-red-400">IBKR</strong> $176.40 (+1.85%)</span>
+        <span class="mx-6"><strong>BONOS US 10Y</strong> 4.21%</span>
+        <span class="mx-6"><strong>ACCIONES FRACCIONADAS DESDE $1 USD</strong></span>
+      </marquee>
+    </div>
+
+    <header id="main-navbar" class="ibkr-navbar">
+      <div class="navbar-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-3 shrink-0">
+          <img src="https://s3-symbol-logo.tradingview.com/interactive-brokers-group--600.png" alt="Interactive Brokers Logo" class="w-10 h-10 rounded-xl object-cover shadow-lg shadow-red-600/20 border border-white/15 bg-white" />
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-black text-base sm:text-lg tracking-tight ibkr-text-primary">Interactive<span class="text-red-500">Brokers</span></span>
+              <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono-tech font-bold rounded bg-red-500/15 text-red-500 border border-red-500/25">IBKR</span>
+            </div>
+            <p class="text-[10px] font-mono-tech ibkr-text-muted hidden sm:block">ACCIONES • ETFs • DERIVADOS</p>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-7 text-xs font-semibold tracking-wide" aria-label="Navegación principal">
+          <a href="index.html" class="nav-link-item">Inicio</a>
+          <a href="servicios.html" class="nav-link-item">Servicios</a>
+          <a href="acciones.html" class="nav-link-item active">Acciones</a>
+          <a href="noticias.html" class="nav-link-item">Noticias</a>
+          <a href="contacto.html" class="nav-link-item">Contacto</a>
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <button type="button" data-theme-toggle class="px-3 py-2 rounded-xl ibkr-surface-2 text-xs font-semibold ibkr-text-primary flex items-center gap-1.5 hover:border-red-500/40 transition">
+            <span data-theme-icon>☀️</span>
+            <span class="hidden md:inline" data-theme-label>Modo Claro</span>
+          </button>
+          <a href="contacto.html" class="hidden sm:inline-flex btn-ibkr px-4 py-2 rounded-xl text-xs font-bold">Contactar Asesor</a>
+          <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-xl ibkr-surface-2 ibkr-text-primary" aria-label="Abrir menú móvil" aria-expanded="false">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden lg:hidden border-t ibkr-border px-4 py-4 space-y-2 ibkr-surface">
+        <a href="index.html" class="block px-3.5 py-2.5 rounded-xl ibkr-text-secondary font-semibold text-sm">Inicio</a>
+        <a href="servicios.html" class="block px-3.5 py-2.5 rounded-xl ibkr-text-secondary font-semibold text-sm">Servicios &amp; Tasas</a>
+        <a href="acciones.html" class="block px-3.5 py-2.5 rounded-xl bg-red-500/15 text-red-500 font-bold text-sm">Acciones &amp; Productos</a>
+        <a href="noticias.html" class="block px-3.5 py-2.5 rounded-xl ibkr-text-secondary font-semibold text-sm">Noticias</a>
+        <a href="contacto.html" class="block px-3.5 py-2.5 rounded-xl ibkr-text-secondary font-semibold text-sm">Contacto</a>
+      </div>
+    </header>
+  </div>
+
+  <main class="flex-1">
+    <!-- VITRINA DE TARJETAS INTERACTIVAS 3D CON FONDO FINANCIERO ATMOSFÉRICO -->
+    <section id="tarjetas-3d" class="relative overflow-hidden pt-12 pb-16 lg:pt-16 lg:pb-24">
+      <div aria-hidden="true" class="section-backdrop-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1514214246283-d427a95c5d2f?auto=format&fit=crop&w=2000&q=80"
+          alt=""
+          onerror="this.style.display='none'"
+          class="section-backdrop-img"
+        />
+        <div class="absolute inset-0 bg-gradient-to-br from-red-950/45 via-transparent to-cyan-950/35"></div>
+        <div class="section-backdrop-fade"></div>
+      </div>
+      <div class="pointer-events-none absolute top-0 left-1/4 w-[28rem] h-[28rem] bg-red-600/20 rounded-full blur-[130px]"></div>
+      <div class="pointer-events-none absolute bottom-0 right-1/4 w-[26rem] h-[26rem] bg-cyan-500/15 rounded-full blur-[130px]"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full ibkr-surface text-xs font-mono-tech text-red-500 font-bold uppercase tracking-widest">
+            PRODUCTOS DE INVERSIÓN • TARJETAS INTERACTIVAS 3D
+          </span>
+          <h1 class="mt-4 text-3xl sm:text-5xl font-black ibkr-text-primary tracking-tight">
+            Acciones, ETFs y Productos Globales
+          </h1>
+          <p class="mt-3.5 text-sm sm:text-base ibkr-text-secondary">
+            Desliza el cursor o toca nuestras tarjetas metálicas interactivas para inspeccionar las líneas de activos disponibles en Interactive Brokers.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+          <!-- Tarjeta 3D 1: IBKR Global Equities -->
+          <div class="flex flex-col gap-6">
+            <div style="perspective: 1100px;">
+              <div class="holo-card relative h-56 sm:h-60 rounded-2xl bg-gradient-to-br from-slate-800 via-slate-900 to-black border border-white/20 p-6 flex flex-col justify-between shadow-2xl overflow-hidden cursor-pointer select-none">
+                <div class="holo-glare absolute inset-0 opacity-0"></div>
+                <div class="pointer-events-none absolute inset-0 opacity-15 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:14px_14px]"></div>
+
+                <div class="relative flex justify-between items-start">
+                  <div>
+                    <span class="font-black tracking-widest text-sm text-white block">IBKR GLOBAL EQUITIES</span>
+                    <span class="text-[10px] font-mono-tech text-slate-400 tracking-wider">ACCIONES &amp; ETFs • +150 BOLSAS</span>
+                  </div>
+                  <div class="w-11 h-8 rounded-md bg-gradient-to-tr from-slate-200 via-amber-200 to-slate-400 border border-white/40 flex items-center justify-center">
+                    <div class="w-6 h-4 border border-slate-700/50 rounded-sm"></div>
+                  </div>
+                </div>
+
+                <div class="relative font-mono-tech text-sm sm:text-lg tracking-[0.12em] sm:tracking-[0.2em] text-slate-100">
+                  SPY • QQQ • AAPL • NVDA
+                </div>
+
+                <div class="relative flex justify-between items-end text-xs text-slate-400">
+                  <div>
+                    <span class="block text-[9px] font-mono-tech uppercase">Fraccionadas desde</span>
+                    <span class="text-white font-bold">$1.00 USD</span>
+                  </div>
+                  <div class="text-right">
+                    <span class="block text-[9px] font-mono-tech uppercase">IBKR Pro</span>
+                    <span class="font-mono-tech font-bold text-emerald-400">$0.005/acc</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ibkr-card p-6 flex flex-col justify-between flex-1">
+              <div>
+                <div class="flex items-center justify-between">
+                  <h2 class="text-lg font-bold ibkr-text-primary">Acciones &amp; ETFs Mundiales</h2>
+                  <span class="text-xs font-mono-tech font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-lg">NYSE / NASDAQ</span>
+                </div>
+                <p class="text-xs sm:text-sm ibkr-text-secondary mt-2.5 leading-relaxed">
+                  Invierte en empresas individuales y fondos indexados globales como S&amp;P 500 (SPY/VOO) y Nasdaq-100 (QQQ), incluyendo acciones fraccionadas.
+                </p>
+              </div>
+              <button type="button" onclick="notify('IBKR Global Equities', 'Acceso habilitado a +150 mercados globales con acciones fraccionadas.')" class="mt-5 w-full py-3 rounded-xl ibkr-surface-2 hover:border-red-500/50 ibkr-text-primary font-bold text-xs uppercase tracking-wider transition">
+                Explorar Renta Variable
+              </button>
+            </div>
+          </div>
+
+          <!-- Tarjeta 3D 2: IBKR Pro Derivatives (Destacada) -->
+          <div class="flex flex-col gap-6 relative">
+            <div class="hidden lg:block absolute -top-3.5 left-1/2 -translate-x-1/2 z-10 px-3 py-0.5 rounded-full bg-gradient-to-r from-red-600 to-orange-500 text-[10px] font-mono-tech font-bold uppercase tracking-widest text-white shadow-lg">
+              SmartRouting℠ Institucional
+            </div>
+            <div style="perspective: 1100px;">
+              <div class="holo-card relative h-56 sm:h-60 rounded-2xl bg-gradient-to-br from-red-950 via-[#12080c] to-black border border-red-500/45 p-6 flex flex-col justify-between shadow-2xl shadow-red-600/20 overflow-hidden cursor-pointer select-none">
+                <div class="holo-glare absolute inset-0 opacity-0"></div>
+                <div class="pointer-events-none absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-gradient-to-tr from-red-600/25 to-amber-500/20 blur-xl"></div>
+
+                <div class="relative flex justify-between items-start">
+                  <div>
+                    <span class="font-black tracking-widest text-sm text-transparent bg-clip-text bg-gradient-to-r from-red-300 to-amber-200 block">IBKR PRO DERIVATIVES</span>
+                    <span class="text-[10px] font-mono-tech text-red-400 tracking-wider">OPCIONES • FUTUROS • T-BILLS</span>
+                  </div>
+                  <div class="w-11 h-8 rounded-md bg-gradient-to-tr from-red-500 via-orange-400 to-amber-300 border border-white/30 flex items-center justify-center">
+                    <div class="w-6 h-4 border border-black/30 rounded-sm"></div>
+                  </div>
+                </div>
+
+                <div class="relative font-mono-tech text-sm sm:text-lg tracking-[0.12em] sm:tracking-[0.2em] text-white">
+                  ES • NQ • SPX • 0DTE
+                </div>
+
+                <div class="relative flex justify-between items-end text-xs text-red-200/80">
+                  <div>
+                    <span class="block text-[9px] font-mono-tech uppercase">Ejecución</span>
+                    <span class="text-white font-bold">TWS &amp; API</span>
+                  </div>
+                  <div class="text-right">
+                    <span class="block text-[9px] font-mono-tech uppercase">Opciones EE. UU.</span>
+                    <span class="font-mono-tech font-bold text-white">$0.65 / contrato</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ibkr-card p-6 flex flex-col justify-between flex-1 border-red-500/35">
+              <div>
+                <div class="flex items-center justify-between">
+                  <h2 class="text-lg font-bold ibkr-text-primary">Opciones, Futuros &amp; Margen</h2>
+                  <span class="text-xs font-mono-tech font-bold text-red-500 bg-red-500/10 px-2.5 py-1 rounded-lg">Pro Trader</span>
+                </div>
+                <p class="text-xs sm:text-sm ibkr-text-secondary mt-2.5 leading-relaxed">
+                  Cadenas de opciones multi-tramo, futuros E-mini/Micro sobre S&amp;P 500 y Nasdaq, y tasas de margen más bajas del mercado institucional.
+                </p>
+              </div>
+              <button type="button" data-asset-detail data-ticker="IBKR PRO" data-name="Opciones, Futuros y SmartRouting℠" data-price="$0.65 / contrato" data-fee="Margen Institucional" data-exchange="CME / CBOE / SMART" data-desc="Opera derivados con cadenas de opciones avanzadas, estrategias multi-tramo, futuros Micro E-mini sobre S&P 500 y Nasdaq, y enrutamiento inteligente entre bolsas globales." class="mt-5 w-full py-3 rounded-xl btn-ibkr font-bold text-xs uppercase tracking-wider">
+                Ver Especificaciones Pro
+              </button>
+            </div>
+          </div>
+
+          <!-- Tarjeta 3D 3: IBKR Multi-Currency & Bonds -->
+          <div class="flex flex-col gap-6">
+            <div style="perspective: 1100px;">
+              <div class="holo-card relative h-56 sm:h-60 rounded-2xl bg-gradient-to-br from-cyan-950 via-slate-900 to-slate-950 border border-cyan-400/40 p-6 flex flex-col justify-between shadow-2xl shadow-cyan-500/15 overflow-hidden cursor-pointer select-none">
+                <div class="holo-glare absolute inset-0 opacity-0"></div>
+                <div class="pointer-events-none absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top_right,rgba(6,182,212,0.35),transparent_60%)]"></div>
+
+                <div class="relative flex justify-between items-start">
+                  <div>
+                    <span class="font-black tracking-widest text-sm text-white block">IBKR MULTI-CURRENCY</span>
+                    <span class="text-[10px] font-mono-tech text-cyan-300 tracking-wider">FOREX SPOT • BONOS • YIELD</span>
+                  </div>
+                  <div class="w-11 h-8 rounded-md bg-gradient-to-tr from-cyan-200 via-sky-300 to-indigo-300 border border-white/40 flex items-center justify-center">
+                    <div class="w-6 h-4 border border-slate-800/30 rounded-sm"></div>
+                  </div>
+                </div>
+
+                <div class="relative font-mono-tech text-sm sm:text-lg tracking-[0.12em] sm:tracking-[0.2em] text-white">
+                  USD • EUR • GBP • JPY
+                </div>
+
+                <div class="relative flex justify-between items-end text-xs text-cyan-100/80">
+                  <div>
+                    <span class="block text-[9px] font-mono-tech uppercase">Divisas Soportadas</span>
+                    <span class="text-white font-bold">27+ Monedas</span>
+                  </div>
+                  <div class="text-right">
+                    <span class="block text-[9px] font-mono-tech uppercase">Cash Yield</span>
+                    <span class="font-mono-tech font-bold text-amber-300">4.83% APY</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ibkr-card p-6 flex flex-col justify-between flex-1">
+              <div>
+                <div class="flex items-center justify-between">
+                  <h2 class="text-lg font-bold ibkr-text-primary">Forex, Bonos &amp; Liquidez</h2>
+                  <span class="text-xs font-mono-tech font-bold text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded-lg">Renta Fija</span>
+                </div>
+                <p class="text-xs sm:text-sm ibkr-text-secondary mt-2.5 leading-relaxed">
+                  Acceso directo a bonos del Tesoro de EE. UU., bonos corporativos globales, pares Forex interbancarios y metales preciosos.
+                </p>
+              </div>
+              <button type="button" onclick="notify('IBKR Multi-Currency', 'Conversión spot interbancaria activa en 27+ divisas internacionales.')" class="mt-5 w-full py-3 rounded-xl ibkr-surface-2 hover:border-cyan-400/50 ibkr-text-primary font-bold text-xs uppercase tracking-wider transition">
+                Ver Renta Fija &amp; Forex
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO FILTRABLE DE ACCIONES Y ACTIVOS EN VIVO -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-mono-tech uppercase tracking-widest text-red-500 font-bold">Mercados en Tiempo Real</span>
+          <h2 class="text-2xl sm:text-3xl font-black ibkr-text-primary mt-1">Catálogo de Acciones &amp; Productos Populares</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-asset-filter="all" class="btn-ibkr px-3.5 py-2 rounded-xl text-xs font-bold">Todos</button>
+          <button type="button" data-asset-filter="stocks" class="ibkr-surface-2 px-3.5 py-2 rounded-xl text-xs font-bold ibkr-text-primary">Acciones Tech</button>
+          <button type="button" data-asset-filter="etfs" class="ibkr-surface-2 px-3.5 py-2 rounded-xl text-xs font-bold ibkr-text-primary">ETFs (SPY / QQQ)</button>
+          <button type="button" data-asset-filter="derivatives" class="ibkr-surface-2 px-3.5 py-2 rounded-xl text-xs font-bold ibkr-text-primary">Bonos &amp; Futuros</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <article data-asset-card="etfs" class="ibkr-card overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-36 w-full overflow-hidden relative bg-slate-900">
+              <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80" alt="Gráfico bursátil del índice S&amp;P 500 (SPY)" onerror="this.style.display='none'" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+            </div>
+            <div class="p-6 pb-0">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 font-mono-tech text-xs font-bold">ETF • S&amp;P 500</span>
+                <span data-live-ticker data-base="596.90" class="font-mono-tech font-black text-lg ibkr-text-primary">$596.90</span>
+              </div>
+              <h3 class="text-lg font-bold ibkr-text-primary mt-3">SPDR S&amp;P 500 ETF Trust (SPY)</h3>
+              <p class="text-xs sm:text-sm ibkr-text-secondary mt-2">Replica las 500 compañías de mayor capitalización de EE. UU. con liquidez institucional diaria.</p>
+            </div>
+          </div>
+          <div class="p-6 pt-5">
+            <button type="button" data-asset-detail data-ticker="SPY" data-name="SPDR S&P 500 ETF Trust" data-price="$596.90 (+1.42%)" data-fee="$0.005 / acc" data-exchange="NYSE ARCA" data-desc="ETF de referencia mundial para invertir de forma diversificada en las 500 mayores empresas estadounidenses. Disponible con acciones fraccionadas y opciones semanales en IBKR." class="w-full py-2.5 rounded-xl ibkr-surface-2 hover:border-red-500/50 text-xs font-bold ibkr-text-primary transition">
+              Ver ficha en Modal →
+            </button>
+          </div>
+        </article>
+
+        <article data-asset-card="etfs" class="ibkr-card overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-36 w-full overflow-hidden relative bg-slate-900">
+              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80" alt="Tecnología e innovación del índice Nasdaq-100 (QQQ)" onerror="this.style.display='none'" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+            </div>
+            <div class="p-6 pb-0">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-400 font-mono-tech text-xs font-bold">ETF • NASDAQ-100</span>
+                <span data-live-ticker data-base="514.82" class="font-mono-tech font-black text-lg ibkr-text-primary">$514.82</span>
+              </div>
+              <h3 class="text-lg font-bold ibkr-text-primary mt-3">Invesco QQQ Trust (QQQ)</h3>
+              <p class="text-xs sm:text-sm ibkr-text-secondary mt-2">Exposición directa a las 100 líderes tecnológicas y de crecimiento del Nasdaq.</p>
+            </div>
+          </div>
+          <div class="p-6 pt-5">
+            <button type="button" data-asset-detail data-ticker="QQQ" data-name="Invesco QQQ Trust" data-price="$514.82 (+2.18%)" data-fee="$0.005 / acc" data-exchange="NASDAQ" data-desc="Concentra gigantes como Apple, Nvidia, Microsoft, Amazon y Alphabet. Muy utilizado en IBKR tanto para inversión a largo plazo como para cobertura con opciones." class="w-full py-2.5 rounded-xl ibkr-surface-2 hover:border-red-500/50 text-xs font-bold ibkr-text-primary transition">
+              Ver ficha en Modal →
+            </button>
+          </div>
+        </article>
+
+        <article data-asset-card="stocks" class="ibkr-card overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-36 w-full overflow-hidden relative bg-slate-900">
+              <img src="https://images.unsplash.com/photo-1555255707-c07966088b7b?auto=format&fit=crop&w=900&q=80" alt="Semiconductores e inteligencia artificial NVIDIA (NVDA)" onerror="this.style.display='none'" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+            </div>
+            <div class="p-6 pb-0">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-red-500/15 text-red-500 font-mono-tech text-xs font-bold">ACCIÓN • IA</span>
+                <span data-live-ticker data-base="142.65" class="font-mono-tech font-black text-lg ibkr-text-primary">$142.65</span>
+              </div>
+              <h3 class="text-lg font-bold ibkr-text-primary mt-3">NVIDIA Corporation (NVDA)</h3>
+              <p class="text-xs sm:text-sm ibkr-text-secondary mt-2">Líder mundial en semiconductores, centros de datos e infraestructura de inteligencia artificial.</p>
+            </div>
+          </div>
+          <div class="p-6 pt-5">
+            <button type="button" data-asset-detail data-ticker="NVDA" data-name="NVIDIA Corporation" data-price="$142.65 (+3.04%)" data-fee="$0.005 / acc" data-exchange="NASDAQ" data-desc="Acción de altísima liquidez global operable en horario extendido (pre-market y after-hours) mediante IBKR Overnight Trading." class="w-full py-2.5 rounded-xl ibkr-surface-2 hover:border-red-500/50 text-xs font-bold ibkr-text-primary transition">
+              Ver ficha en Modal →
+            </button>
+          </div>
+        </article>
+
+        <article data-asset-card="stocks" class="ibkr-card overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-36 w-full overflow-hidden relative bg-slate-900">
+              <img src="https://images.unsplash.com/photo-1491933382434-500287f9b54b?auto=format&fit=crop&w=900&q=80" alt="Ecosistema tecnológico Apple Inc. (AAPL)" onerror="this.style.display='none'" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+            </div>
+            <div class="p-6 pb-0">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-red-500/15 text-red-500 font-mono-tech text-xs font-bold">ACCIÓN • TECH</span>
+                <span data-live-ticker data-base="234.10" class="font-mono-tech font-black text-lg ibkr-text-primary">$234.10</span>
+              </div>
+              <h3 class="text-lg font-bold ibkr-text-primary mt-3">Apple Inc. (AAPL)</h3>
+              <p class="text-xs sm:text-sm ibkr-text-secondary mt-2">Ecosistema de hardware, servicios digitales y fuerte generación de flujo de caja libre.</p>
+            </div>
+          </div>
+          <div class="p-6 pt-5">
+            <button type="button" data-asset-detail data-ticker="AAPL" data-name="Apple Inc." data-price="$234.10 (+0.92%)" data-fee="$0.005 / acc" data-exchange="NASDAQ" data-desc="Componente principal tanto del S&P 500 como del QQQ. Disponible con reinversión automática de dividendos (DRIP) en Interactive Brokers." class="w-full py-2.5 rounded-xl ibkr-surface-2 hover:border-red-500/50 text-xs font-bold ibkr-text-primary transition">
+              Ver ficha en Modal →
+            </button>
+          </div>
+        </article>
+
+        <article data-asset-card="stocks" class="ibkr-card overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-36 w-full overflow-hidden relative bg-slate-900">
+              <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=900&q=80" alt="Acción corporativa Interactive Brokers Group (IBKR)" onerror="this.style.display='none'" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+            </div>
+            <div class="p-6 pb-0">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400 font-mono-tech text-xs font-bold">FINTECH • S&amp;P 500</span>
+                <span id="live-ibkr-price" class="font-mono-tech font-black text-lg ibkr-text-primary">$176.40</span>
+              </div>
+              <h3 class="text-lg font-bold ibkr-text-primary mt-3">Interactive Brokers Group (IBKR)</h3>
+              <p class="text-xs sm:text-sm ibkr-text-secondary mt-2">Acción ordinaria del propio bróker, listada en Nasdaq y perteneciente al S&amp;P 500.</p>
+            </div>
+          </div>
+          <div class="p-6 pt-5">
+            <button type="button" data-asset-detail data-ticker="IBKR" data-name="Interactive Brokers Group, Inc." data-price="$176.40 (+1.85%)" data-fee="$0.005 / acc" data-exchange="NASDAQ" data-desc="Bróker electrónico líder mundial con márgenes operativos superiores al 70% y crecimiento continuo en cuentas globales de clientes." class="w-full py-2.5 rounded-xl ibkr-surface-2 hover:border-red-500/50 text-xs font-bold ibkr-text-primary transition">
+              Ver ficha en Modal →
+            </button>
+          </div>
+        </article>
+
+        <article data-asset-card="derivatives" class="ibkr-card overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-36 w-full overflow-hidden relative bg-slate-900">
+              <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=80" alt="Bonos del Tesoro y Futuros Micro E-mini" onerror="this.style.display='none'" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+            </div>
+            <div class="p-6 pb-0">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-400 font-mono-tech text-xs font-bold">BONOS &amp; FUTUROS</span>
+                <span class="font-mono-tech font-black text-lg text-amber-400">4.21% YTM</span>
+              </div>
+              <h3 class="text-lg font-bold ibkr-text-primary mt-3">US Treasury Bills &amp; Micro E-mini (MES)</h3>
+              <p class="text-xs sm:text-sm ibkr-text-secondary mt-2">Deuda soberana estadounidense sin markup oculto y futuros fraccionados sobre el S&amp;P 500.</p>
+            </div>
+          </div>
+          <div class="p-6 pt-5">
+            <button type="button" data-asset-detail data-ticker="US-T / MES" data-name="Bonos del Tesoro y Micro Futuros S&P 500" data-price="4.21% Rendimiento" data-fee="$0.25 - $0.85" data-exchange="CME / BOND DESK" data-desc="Combina renta fija respaldada por el Tesoro de EE. UU. con contratos Micro E-mini para gestionar riesgo o cobertura las 23 horas del día." class="w-full py-2.5 rounded-xl ibkr-surface-2 hover:border-red-500/50 text-xs font-bold ibkr-text-primary transition">
+              Ver ficha en Modal →
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIDEO + TABLA DE COMISIONES POR PRODUCTO -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 ibkr-surface rounded-3xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-mono-tech font-bold ibkr-text-primary">VIDEO • DINÁMICA NASDAQ QQQ &amp; ACCIONES TECH</span>
+            <span class="text-[11px] font-mono-tech text-cyan-400">EJECUCIÓN SMART</span>
+          </div>
+          <video data-ibkr-video="qqq" data-video-title="Nasdaq-100 (QQQ) & Acciones Fraccionadas IBKR" controls autoplay muted loop playsinline class="w-full rounded-2xl aspect-video bg-slate-950 border ibkr-border"></video>
+        </div>
+
+        <aside class="lg:col-span-6" aria-label="Resumen de tarifas por clase de activo">
+          <h2 class="text-2xl font-black ibkr-text-primary mb-4">Resumen de Tarifas por Clase de Activo</h2>
+          <div class="ibkr-surface rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="ibkr-table w-full text-left border-collapse">
+                <thead>
+                  <tr class="text-xs font-mono-tech uppercase">
+                    <th class="py-3.5 px-4">Producto</th>
+                    <th class="py-3.5 px-4">Comisión Referencial</th>
+                    <th class="py-3.5 px-4">Mercados</th>
+                  </tr>
+                </thead>
+                <tbody class="text-xs sm:text-sm ibkr-text-secondary">
+                  <tr>
+                    <td class="py-3.5 px-4 font-bold ibkr-text-primary">Acciones y ETFs (US)</td>
+                    <td class="py-3.5 px-4 font-mono-tech text-emerald-400">$0.005 / acc ($0 Lite)</td>
+                    <td class="py-3.5 px-4">NYSE, NASDAQ, ARCA</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3.5 px-4 font-bold ibkr-text-primary">Opciones sobre Acciones</td>
+                    <td class="py-3.5 px-4 font-mono-tech">$0.65 / contrato</td>
+                    <td class="py-3.5 px-4">CBOE, ISE, PHLX</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3.5 px-4 font-bold ibkr-text-primary">Futuros Micro / E-mini</td>
+                    <td class="py-3.5 px-4 font-mono-tech">$0.25 – $0.85</td>
+                    <td class="py-3.5 px-4">CME, CBOT, EUREX</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3.5 px-4 font-bold ibkr-text-primary">Forex Spot</td>
+                    <td class="py-3.5 px-4 font-mono-tech">0.20 bps (mín. $2)</td>
+                    <td class="py-3.5 px-4">17+ bancos liquidez</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t ibkr-border py-10 ibkr-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs ibkr-text-secondary">
+      <div>
+        <p class="font-bold ibkr-text-primary">Interactive Brokers — Catálogo de Acciones &amp; Productos</p>
+        <p class="mt-1 ibkr-text-muted">Datos ilustrativos para fines académicos e informativos.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 font-semibold">
+        <a href="index.html" class="hover:text-red-500">Inicio</a>
+        <a href="servicios.html" class="hover:text-red-500">Servicios</a>
+        <a href="acciones.html" class="hover:text-red-500">Acciones</a>
+        <a href="noticias.html" class="hover:text-red-500">Noticias</a>
+        <a href="contacto.html" class="hover:text-red-500">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Global -->
+  <div id="ibkr-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" aria-hidden="true" role="dialog" aria-modal="true">
+    <div data-close-modal class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-lg max-h-[90vh] overflow-y-auto ibkr-surface rounded-3xl p-6 sm:p-7 shadow-2xl z-10">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <span id="modal-badge" class="text-[10px] font-mono-tech font-bold uppercase tracking-widest text-red-500">INTERACTIVE BROKERS</span>
+          <h3 id="modal-title" class="text-xl font-black ibkr-text-primary mt-1">Modal</h3>
+        </div>
+        <button type="button" data-close-modal class="w-9 h-9 rounded-xl ibkr-surface-2 ibkr-text-primary font-bold">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <a href="https://wa.me/59169710419?text=Hola,%20me%20interesa%20invertir%20en%20acciones%20y%20ETFs%20a%20trav%C3%A9s%20de%20Interactive%20Brokers." target="_blank" rel="noopener" class="whatsapp-float flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-3 rounded-full font-bold text-xs sm:text-sm" aria-label="Chatear por WhatsApp al +591 69710419">
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.47 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.63a11.94 11.94 0 005.83 1.49h.01c6.59 0 11.96-5.36 11.96-11.96 0-3.19-1.24-6.19-3.51-8.42zM12.07 21.8h-.01a9.86 9.86 0 01-5.02-1.37l-.36-.21-3.7.97.99-3.6-.23-.37a9.83 9.83 0 01-1.51-5.26c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.81 9.81 0 012.89 6.98c0 5.45-4.43 9.83-9.91 9.83zm5.41-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+    <span class="hidden sm:inline">WhatsApp +591 69710419</span>
+  </a>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

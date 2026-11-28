@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Servicios &amp; Sobre Nosotros — Interactive Brokers (IBKR)</title>
+  <meta name="description" content="Conoce la historia, misión, visión y servicios tecnológicos de Interactive Brokers: comparativa SVG de S&amp;P 500, QQQ y tasas de interés." />
+  <link rel="icon" type="image/png" href="https://s3-symbol-logo.tradingview.com/interactive-brokers-group--600.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-red-500/30 selection:text-red-200">
+
+  <!-- Toast Global -->
+  <div id="ibkr-toast" role="status" aria-live="polite" class="fixed bottom-6 left-4 right-4 sm:right-auto sm:left-6 z-50 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 ibkr-surface px-5 py-4 rounded-2xl flex items-center gap-3.5 sm:max-w-sm">
+    <span class="relative flex h-3 w-3 shrink-0">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-3 w-3 bg-red-600"></span>
+    </span>
+    <div>
+      <p id="ibkr-toast-title" class="text-[11px] font-mono-tech font-bold uppercase tracking-wider text-red-500">Interactive Brokers</p>
+      <p id="ibkr-toast-msg" class="text-xs sm:text-sm font-semibold ibkr-text-primary mt-0.5">Notificación</p>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div class="sticky top-0 z-40">
+    <div class="marquee-bar">
+      <marquee behavior="scroll" direction="left" scrollamount="5" onmouseover="this.stop();" onmouseout="this.start();">
+        <span class="mx-6"><strong class="text-emerald-400">S&amp;P 500 (SPX)</strong> 5,984.45 (+1.42%)</span>
+        <span class="mx-6"><strong class="text-cyan-400">NASDAQ-100 (QQQ)</strong> $514.82 (+2.18%)</span>
+        <span class="mx-6"><strong class="text-amber-400">TASA FED</strong> 4.50% - 4.75% | <strong>IBKR CASH YIELD</strong> 4.83% APY</span>
+        <span class="mx-6"><strong class="text-red-400">VOLATILIDAD (VIX)</strong> 14.25 (-3.10%)</span>
+        <span class="mx-6"><strong>IBKR SMARTROUTING℠</strong> EJECUCIÓN INSTITUCIONAL MULTI-BOLSA</span>
+      </marquee>
+    </div>
+
+    <header id="main-navbar" class="ibkr-navbar">
+      <div class="navbar-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-3 shrink-0">
+          <img src="https://s3-symbol-logo.tradingview.com/interactive-brokers-group--600.png" alt="Interactive Brokers Logo" class="w-10 h-10 rounded-xl object-cover shadow-lg shadow-red-600/20 border border-white/15 bg-white" />
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-black text-base sm:text-lg tracking-tight ibkr-text-primary">Interactive<span class="text-red-500">Brokers</span></span>
+              <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono-tech font-bold rounded bg-red-500/15 text-red-500 border border-red-500/25">IBKR</span>
+            </div>
+            <p class="text-[10px] font-mono-tech ibkr-text-muted hidden sm:block">SERVICIOS • SOBRE NOSOTROS</p>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-7 text-xs font-semibold tracking-wide" aria-label="Navegación principal">
+          <a href="index.html" class="nav-link-item">Inicio</a>
+          <a href="servicios.html" class="nav-link-item active">Servicios</a>
+          <a href="acciones.html" class="nav-link-item">Acciones</a>
+          <a href="noticias.html" class="nav-link-item">Noticias</a>
+          <a href="contacto.html" class="nav-link-item">Contacto</a>
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <button type="button" data-theme-toggle class="px-3 py-2 rounded-xl ibkr-surface-2 text-xs font-semibold ibkr-text-primary flex items-center gap-1.5 hover:border-red-500/40 transition">
+            <span data-theme-icon>☀️</span>
+            <span class="hidden md:inline" data-theme-label>Modo Claro</span>
+          </button>
+          <a href="contacto.html" class="hidden sm:inline-flex btn-ibkr px-4 py-2 rounded-xl text-xs font-bold">Contactar Asesor</a>
+          <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-xl ibkr-surface-2 ibkr-text-primary" aria-label="Abrir menú móvil" aria-expanded="false">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden lg:hidden border-t ibkr-border px-4 py-4 space-y-2 ibkr-surface">
+        <a href="index.html" class="block px-3.5 py-2.5 rounded-xl ibkr-text-secondary font-semibold text-sm">Inicio</a>
+        <a href="servicios.html" class="block px-3.5 py-2.5 rounded-xl bg-red-500/15 text-red-500 font-bold text-sm">Servicios &amp; Tasas</a>
+        <a href="acciones.html" class="block px-3.5 py-2.5 rounded-xl ibkr-text-secondary font-semibold text-sm">Acciones &amp; Productos</a>
+        <a href="noticias.html" class="block px-3.5 py-2.5 rounded-xl ibkr-text-secondary font-semibold text-sm">Noticias</a>
+        <a href="contacto.html" class="block px-3.5 py-2.5 rounded-xl ibkr-text-secondary font-semibold text-sm">Contacto</a>
+      </div>
+    </header>
+  </div>
+
+  <main class="flex-1">
+    <!-- SOBRE NOSOTROS CON FONDO ARQUITECTÓNICO FINANCIERO -->
+    <section id="sobre-nosotros" class="relative overflow-hidden py-14 lg:py-20">
+      <div aria-hidden="true" class="section-backdrop-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=80"
+          alt=""
+          onerror="this.style.display='none'"
+          class="section-backdrop-img"
+        />
+        <div class="absolute inset-0 bg-gradient-to-tr from-red-950/40 via-transparent to-slate-950/35"></div>
+        <div class="section-backdrop-fade"></div>
+      </div>
+      <div class="pointer-events-none absolute -top-24 right-1/4 w-[30rem] h-[30rem] bg-red-600/15 rounded-full blur-[130px]"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full ibkr-surface text-xs font-mono-tech text-red-500 font-bold">
+              SOBRE NOSOTROS • HISTORIA Y MISIÓN IBKR
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-black ibkr-text-primary leading-tight">
+              Automatización bursátil y <span class="text-red-500">solidez institucional</span> desde 1978
+            </h1>
+            <p class="text-sm sm:text-base ibkr-text-secondary leading-relaxed">
+              Fundada por <strong>Thomas Peterffy</strong> —pionero del trading electrónico en Wall Street—, <strong>Interactive Brokers Group (NASDAQ: IBKR)</strong> nació con la misión de eliminar la fricción humana y los sobrecostos en los mercados financieros mediante tecnología pura.
+            </p>
+            <p class="text-sm sm:text-base ibkr-text-secondary leading-relaxed">
+              Hoy es parte del índice <strong>S&amp;P 500</strong>, custodia cientos de miles de millones en capital de clientes y atiende a inversores particulares, asesores financieros, fondos de cobertura y corporaciones en más de 200 países y territorios.
+            </p>
+
+            <!-- Misión y Visión (Grid System) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="ibkr-surface rounded-2xl p-4">
+                <span class="text-[11px] font-mono-tech uppercase tracking-wider text-red-500 font-bold">Misión</span>
+                <p class="text-xs sm:text-sm ibkr-text-secondary mt-1.5 leading-relaxed">
+                  Crear tecnología financiera automatizada para ofrecer ejecución de grado institucional, costos bajos y transparencia global a cada inversor.
+                </p>
+              </div>
+              <div class="ibkr-surface rounded-2xl p-4">
+                <span class="text-[11px] font-mono-tech uppercase tracking-wider text-cyan-400 font-bold">Visión</span>
+                <p class="text-xs sm:text-sm ibkr-text-secondary mt-1.5 leading-relaxed">
+                  Consolidarnos como la plataforma universal de referencia para operar en +150 mercados mundiales desde cualquier dispositivo con total seguridad.
+                </p>
+              </div>
+            </div>
+
+            <!-- Alert de Regulación -->
+            <div role="alert" class="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 backdrop-blur-md p-4 flex items-center justify-between gap-3 text-xs sm:text-sm">
+              <p class="ibkr-text-primary">
+                <strong>Supervisión Multi-Regulador:</strong> SEC, FINRA, CFTC (EE. UU.), FCA (Reino Unido), Central Bank of Ireland, MAS (Singapur) y ASIC (Australia).
+              </p>
+              <button type="button" data-dismiss-alert class="ibkr-text-muted hover:text-red-500 font-bold text-lg">&times;</button>
+            </div>
+          </div>
+
+          <aside class="lg:col-span-5 grid grid-cols-2 gap-4" aria-label="Hitos institucionales de Interactive Brokers">
+            <div class="ibkr-card p-5">
+              <span class="text-xs font-mono-tech text-red-500 font-bold">1978</span>
+              <h2 class="text-base font-bold ibkr-text-primary mt-1">Pioneros Digitales</h2>
+              <p class="text-xs ibkr-text-secondary mt-1.5">Primeras computadoras portátiles de cotización en piso de opciones.</p>
+            </div>
+            <div class="ibkr-card p-5">
+              <span class="text-xs font-mono-tech text-cyan-400 font-bold">S&amp;P 500</span>
+              <h2 class="text-base font-bold ibkr-text-primary mt-1">Empresa Pública</h2>
+              <p class="text-xs ibkr-text-secondary mt-1.5">Estados financieros auditados y balance de capital altamente líquido.</p>
+            </div>
+            <div class="ibkr-card p-5">
+              <span class="text-xs font-mono-tech text-emerald-400 font-bold">4.83% APY</span>
+              <h2 class="text-base font-bold ibkr-text-primary mt-1">Interés en Efectivo</h2>
+              <p class="text-xs ibkr-text-secondary mt-1.5">Rendimiento automático sobre saldos en USD elegibles sin inversión.</p>
+            </div>
+            <div class="ibkr-card p-5">
+              <span class="text-xs font-mono-tech text-amber-400 font-bold">0.4 ms</span>
+              <h2 class="text-base font-bold ibkr-text-primary mt-1">SmartRouting℠</h2>
+              <p class="text-xs ibkr-text-secondary mt-1.5">Búsqueda continua del mejor precio neto entre bolsas globales.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAGRAMA DE BARRAS EN SVG: EVOLUCIÓN MENSUAL DE S&P 500, QQQ, IBKR Y TASAS -->
+    <section id="curva-mercados" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="ibkr-surface rounded-3xl p-6 sm:p-10">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
+          <div>
+            <span class="text-xs font-mono-tech uppercase tracking-widest text-red-500 font-bold">Diagrama de Barras SVG • Evolución Mensual</span>
+            <h2 class="text-2xl sm:text-4xl font-black ibkr-text-primary mt-1">Valor Obtenido en los Últimos 6 Meses</h2>
+            <p class="text-xs sm:text-sm ibkr-text-secondary mt-2 max-w-2xl">
+              Comparativa mediante diagrama de barras dinámico en SVG del valor alcanzado mes a mes (Junio – Noviembre) por el <strong>S&amp;P 500</strong>, el <strong>Nasdaq-100 (QQQ)</strong>, las acciones de <strong>IBKR</strong> y las <strong>tasas de interés</strong>.
+            </p>
+          </div>
+
+          <!-- Botones de Selección de Índice / Acción / Tasa -->
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-bar-preset="sp500" class="px-3.5 py-2 rounded-xl ibkr-surface-2 text-xs font-bold ibkr-text-primary ring-2 ring-red-500 transition">
+              S&amp;P 500 (+9.60% 6M)
+            </button>
+            <button type="button" data-bar-preset="qqq" class="px-3.5 py-2 rounded-xl ibkr-surface-2 text-xs font-bold ibkr-text-primary transition">
+              QQQ Nasdaq (+7.46% 6M)
+            </button>
+            <button type="button" data-bar-preset="ibkr" class="px-3.5 py-2 rounded-xl ibkr-surface-2 text-xs font-bold ibkr-text-primary transition">
+              Acción IBKR (+43.88% 6M)
+            </button>
+            <button type="button" data-bar-preset="rates" class="px-3.5 py-2 rounded-xl ibkr-surface-2 text-xs font-bold ibkr-text-primary transition">
+              Tasas Fed / Yield (4.83%)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Lienzo SVG Diagrama de Barras Interactivo -->
+          <div class="lg:col-span-7">
+            <div class="rounded-2xl bg-slate-950 border border-white/10 p-4 sm:p-5 relative overflow-hidden">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-tech text-slate-400 mb-3">
+                <span id="bar-active-name" class="text-white font-bold">S&amp;P 500 (SPX / SPY)</span>
+                <div class="flex items-center gap-2">
+                  <span id="bar-active-status" class="text-emerald-400">Tendencia Alcista Semestral</span>
+                  <button id="bar-live-toggle" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 font-bold transition">
+                    ● En Vivo
+                  </button>
+                </div>
+              </div>
+
+              <svg id="svg-bar-chart" viewBox="0 0 600 310" class="w-full h-64 sm:h-72 overflow-visible" aria-label="Diagrama de barras SVG interactivo del valor mensual de acciones e índices">
+                <defs>
+                  <linearGradient id="barGradUp" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#10b981" stop-opacity="0.95" />
+                    <stop offset="100%" stop-color="#047857" stop-opacity="0.65" />
+                  </linearGradient>
+                  <linearGradient id="barGradCyan" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.95" />
+                    <stop offset="100%" stop-color="#0e7490" stop-opacity="0.65" />
+                  </linearGradient>
+                  <linearGradient id="barGradAmber" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.95" />
+                    <stop offset="100%" stop-color="#b45309" stop-opacity="0.65" />
+                  </linearGradient>
+                  <linearGradient id="barGradRed" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ef4444" stop-opacity="0.95" />
+                    <stop offset="100%" stop-color="#991b1b" stop-opacity="0.65" />
+                  </linearGradient>
+                </defs>
+                <!-- Rejilla de referencia, línea promedio dinámica y barras -->
+                <g id="svg-bar-grid"></g>
+                <line id="svg-bar-avg-line" x1="62" y1="150" x2="580" y2="150" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7" />
+                <g id="svg-bar-group"></g>
+              </svg>
+
+              <!-- Sliders Interactivos en Tiempo Real (similares al simulador anterior) -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 pt-4 border-t border-white/10 text-xs text-slate-300">
+                <label class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between font-mono-tech text-[11px] text-slate-400">
+                    <span>Ajuste de Rendimiento (%)</span>
+                    <span id="bar-growth-readout" class="text-emerald-400 font-bold">0%</span>
+                  </div>
+                  <input id="bar-growth-slider" type="range" min="-15" max="25" step="1" value="0" class="accent-red-500 cursor-pointer" />
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between font-mono-tech text-[11px] text-slate-400">
+                    <span>Pulso / Volatilidad en Vivo</span>
+                    <span id="bar-pulse-readout" class="text-cyan-400 font-bold">1.0x</span>
+                  </div>
+                  <input id="bar-pulse-slider" type="range" min="0" max="3" step="0.2" value="1" class="accent-red-500 cursor-pointer" />
+                </label>
+              </div>
+
+              <!-- Detalle del Mes Seleccionado / Hover -->
+              <div class="mt-3.5 pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-300">
+                <span class="font-mono-tech text-[11px] text-slate-400">Haz clic o desliza sobre las barras:</span>
+                <span id="bar-month-detail" class="font-mono-tech font-bold text-emerald-400">Noviembre: 5,984.45 pts (+2.91% vs mes anterior)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lectura Analítica de Tasas, S&P 500, QQQ e IBKR -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="ibkr-surface-2 rounded-2xl p-4">
+                <span class="text-[10px] font-mono-tech ibkr-text-muted block">VALOR ÚLTIMO MES</span>
+                <span id="bar-active-level" class="text-lg font-black font-mono-tech ibkr-text-primary">5,984.45 pts</span>
+              </div>
+              <div class="ibkr-surface-2 rounded-2xl p-4">
+                <span class="text-[10px] font-mono-tech ibkr-text-muted block">RENDIMIENTO 6 MESES</span>
+                <span id="bar-active-change" class="text-sm font-black font-mono-tech text-emerald-400">+9.60% acumulado</span>
+              </div>
+            </div>
+
+            <div class="ibkr-surface-2 rounded-2xl p-5">
+              <h3 class="text-sm font-bold ibkr-text-primary mb-2">Análisis Histórico de los Últimos Meses</h3>
+              <p id="bar-active-summary" class="text-xs sm:text-sm ibkr-text-secondary leading-relaxed"></p>
+            </div>
+
+            <div class="space-y-2.5 text-xs">
+              <div class="ibkr-surface-2 rounded-xl p-3.5 flex items-center justify-between">
+                <div>
+                  <strong class="ibkr-text-primary">S&amp;P 500 (SPY / VOO)</strong>
+                  <p class="ibkr-text-muted text-[11px]">500 empresas líderes de EE. UU. • De 5,460 a 5,984 pts</p>
+                </div>
+                <span class="font-mono-tech font-bold text-emerald-400">+9.60% ↑</span>
+              </div>
+              <div class="ibkr-surface-2 rounded-xl p-3.5 flex items-center justify-between">
+                <div>
+                  <strong class="ibkr-text-primary">Nasdaq-100 (QQQ)</strong>
+                  <p class="ibkr-text-muted text-[11px]">100 líderes tech (AAPL, MSFT, NVDA) • De $479 a $514</p>
+                </div>
+                <span id="live-qqq-price" class="font-mono-tech font-bold text-cyan-400">$514.82</span>
+              </div>
+              <div class="ibkr-surface-2 rounded-xl p-3.5 flex items-center justify-between">
+                <div>
+                  <strong class="ibkr-text-primary">Tasas de Interés (IBKR Yield)</strong>
+                  <p class="ibkr-text-muted text-[11px]">Ajuste gradual de 5.33% a 4.83% APY sobre efectivo USD</p>
+                </div>
+                <span class="font-mono-tech font-bold text-amber-400">4.83% APY</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS Y PLATAFORMAS + VIDEO -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="text-xs font-mono-tech uppercase tracking-widest text-red-500 font-bold">Ecosistema de Servicios</span>
+          <h2 class="text-2xl sm:text-3xl font-black ibkr-text-primary">Herramientas para cada nivel de inversor</h2>
+          <p class="text-sm ibkr-text-secondary leading-relaxed">
+            Desde aplicaciones móviles simplificadas hasta terminales cuantitativas con APIs en Python, IBKR ofrece infraestructura modular adaptada a tu estrategia.
+          </p>
+          <div class="space-y-3 pt-2">
+            <div class="ibkr-card p-4">
+              <h3 class="font-bold text-sm ibkr-text-primary">1. IBKR GlobalTrader &amp; Client Portal</h3>
+              <p class="text-xs ibkr-text-secondary mt-1">Compra acciones fraccionadas, revisa dividendos y gestiona depósitos en minutos.</p>
+            </div>
+            <div class="ibkr-card p-4">
+              <h3 class="font-bold text-sm ibkr-text-primary">2. IBKR Desktop &amp; Trader Workstation (TWS)</h3>
+              <p class="text-xs ibkr-text-secondary mt-1">Cadenas de opciones avanzadas, escáneres de mercado, órdenes algorítmicas y PortfolioAnalyst.</p>
+            </div>
+            <div class="ibkr-card p-4">
+              <h3 class="font-bold text-sm ibkr-text-primary">3. Financiamiento de Margen &amp; Stock Yield</h3>
+              <p class="text-xs ibkr-text-secondary mt-1">Tasas de margen líderes del sector y programa para generar ingresos extra prestando acciones totalmente pagadas.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="ibkr-surface rounded-3xl p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono-tech font-bold ibkr-text-primary">VIDEO • TASAS DE INTERÉS VS. ÍNDICES BURSÁTILES</span>
+              <span class="text-[11px] font-mono-tech text-amber-400">ANÁLISIS MACRO</span>
+            </div>
+            <video data-ibkr-video="rates" data-video-title="Tasas de Interés, Bonos & Efectivo IBKR (4.83% APY)" controls autoplay muted loop playsinline class="w-full rounded-2xl aspect-video bg-slate-950 border ibkr-border"></video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABLA COMPARATIVA DE PLATAFORMAS + ACORDEÓN -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <h2 class="text-2xl sm:text-3xl font-black ibkr-text-primary mb-6">Comparativa de Plataformas IBKR</h2>
+      <div class="ibkr-surface rounded-2xl overflow-hidden mb-12">
+        <div class="overflow-x-auto">
+          <table class="ibkr-table w-full text-left border-collapse min-w-[640px]">
+            <thead>
+              <tr class="text-xs font-mono-tech uppercase">
+                <th class="py-4 px-5">Plataforma</th>
+                <th class="py-4 px-5">Perfil Ideal</th>
+                <th class="py-4 px-5">Activos Soportados</th>
+                <th class="py-4 px-5">Curva de Aprendizaje</th>
+              </tr>
+            </thead>
+            <tbody class="text-xs sm:text-sm ibkr-text-secondary">
+              <tr>
+                <td class="py-4 px-5 font-bold ibkr-text-primary">IBKR GlobalTrader</td>
+                <td class="py-4 px-5">Principiantes / Largo Plazo</td>
+                <td class="py-4 px-5">Acciones, ETFs, Fraccionadas, Cripto</td>
+                <td class="py-4 px-5 text-emerald-400 font-semibold">Muy Fácil (Móvil)</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-5 font-bold ibkr-text-primary">IBKR Desktop</td>
+                <td class="py-4 px-5">Inversores Activos</td>
+                <td class="py-4 px-5">Acciones, Opciones, ETFs, Multi-gráfico</td>
+                <td class="py-4 px-5 text-cyan-400 font-semibold">Intermedia (Moderna)</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-5 font-bold ibkr-text-primary">Trader Workstation (TWS)</td>
+                <td class="py-4 px-5">Traders Pro &amp; Institucionales</td>
+                <td class="py-4 px-5">Todos los mercados (+150 bolsas)</td>
+                <td class="py-4 px-5 text-amber-400 font-semibold">Avanzada (Terminal)</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-5 font-bold ibkr-text-primary">Client Portal Web &amp; API</td>
+                <td class="py-4 px-5">Gestión + Bots Algorítmicos</td>
+                <td class="py-4 px-5">Reportes, Fondos, Automatización</td>
+                <td class="py-4 px-5">Modular</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="max-w-4xl mx-auto space-y-3" data-accordion-group>
+        <div class="accordion-item ibkr-surface rounded-2xl overflow-hidden">
+          <button type="button" class="accordion-trigger w-full px-6 py-4 flex items-center justify-between text-left font-bold text-sm sm:text-base ibkr-text-primary" aria-expanded="false">
+            <span>¿Por qué suben o bajan el S&amp;P 500 y QQQ cuando cambian las tasas de interés?</span>
+            <span class="accordion-chevron text-red-500 text-lg">▾</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-6 pb-5 text-xs sm:text-sm ibkr-text-secondary leading-relaxed">
+                Cuando la Reserva Federal sube las tasas, el costo del financiamiento aumenta y los bonos compiten con la renta variable; cuando las tasas bajan o se estabilizan, las empresas tecnológicas del <strong>QQQ</strong> y el mercado amplio del <strong>S&amp;P 500</strong> suelen beneficiarse por mayor liquidez y valoración de flujos futuros.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item ibkr-surface rounded-2xl overflow-hidden">
+          <button type="button" class="accordion-trigger w-full px-6 py-4 flex items-center justify-between text-left font-bold text-sm sm:text-base ibkr-text-primary" aria-expanded="false">
+            <span>¿Qué es PortfolioAnalyst y tiene costo adicional?</span>
+            <span class="accordion-chevron text-red-500 text-lg">▾</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-6 pb-5 text-xs sm:text-sm ibkr-text-secondary leading-relaxed">
+                Es la herramienta gratuita incluida en IBKR para consolidar cuentas bancarias y de inversión, medir rendimiento ponderado por tiempo, comparar contra el S&amp;P 500 y generar reportes fiscales.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t ibkr-border py-10 ibkr-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs ibkr-text-secondary">
+      <div>
+        <p class="font-bold ibkr-text-primary">Interactive Brokers — Servicios, Tasas &amp; Sobre Nosotros</p>
+        <p class="mt-1 ibkr-text-muted">Información educativa sobre infraestructura bursátil, S&amp;P 500, QQQ y tasas de interés.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 font-semibold">
+        <a href="index.html" class="hover:text-red-500">Inicio</a>
+        <a href="servicios.html" class="hover:text-red-500">Servicios</a>
+        <a href="acciones.html" class="hover:text-red-500">Acciones</a>
+        <a href="noticias.html" class="hover:text-red-500">Noticias</a>
+        <a href="contacto.html" class="hover:text-red-500">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Global -->
+  <div id="ibkr-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" aria-hidden="true" role="dialog" aria-modal="true">
+    <div data-close-modal class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-lg max-h-[90vh] overflow-y-auto ibkr-surface rounded-3xl p-6 sm:p-7 shadow-2xl z-10">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <span id="modal-badge" class="text-[10px] font-mono-tech font-bold uppercase tracking-widest text-red-500">INTERACTIVE BROKERS</span>
+          <h3 id="modal-title" class="text-xl font-black ibkr-text-primary mt-1">Modal</h3>
+        </div>
+        <button type="button" data-close-modal class="w-9 h-9 rounded-xl ibkr-surface-2 ibkr-text-primary font-bold">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <a href="https://wa.me/59169710419?text=Hola,%20quisiera%20consultar%20sobre%20los%20servicios,%20tasas%20e%20%C3%ADndices%20en%20Interactive%20Brokers." target="_blank" rel="noopener" class="whatsapp-float flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-3 rounded-full font-bold text-xs sm:text-sm" aria-label="Chatear por WhatsApp al +591 69710419">
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.47 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.63a11.94 11.94 0 005.83 1.49h.01c6.59 0 11.96-5.36 11.96-11.96 0-3.19-1.24-6.19-3.51-8.42zM12.07 21.8h-.01a9.86 9.86 0 01-5.02-1.37l-.36-.21-3.7.97.99-3.6-.23-.37a9.83 9.83 0 01-1.51-5.26c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.81 9.81 0 012.89 6.98c0 5.45-4.43 9.83-9.91 9.83zm5.41-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+    <span class="hidden sm:inline">WhatsApp +591 69710419</span>
+  </a>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

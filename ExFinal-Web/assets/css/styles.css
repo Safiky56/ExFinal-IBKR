@@ -1,0 +1,343 @@
+/* ==========================================================================
+   Interactive Brokers (IBKR) — Design System & Custom Styles
+   Soporta Modo Oscuro (Terminal Fintech) y Modo Claro (Corporativo IBKR)
+   ========================================================================== */
+
+:root {
+  --ibkr-red: #d81e05;
+  --ibkr-red-hover: #b91803;
+  --ibkr-crimson: #ef4444;
+  --bg-page: #07090f;
+  --bg-surface: #0e131f;
+  --bg-surface-2: #151c2c;
+  --bg-nav: rgba(7, 9, 15, 0.86);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --card-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.65);
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --backdrop-opacity: 0.34;
+  --backdrop-overlay: linear-gradient(to bottom, rgba(7, 9, 15, 0.55) 0%, rgba(7, 9, 15, 0.72) 55%, #07090f 100%);
+}
+
+html.light {
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #f1f5f9;
+  --bg-nav: rgba(255, 255, 255, 0.9);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --card-shadow: 0 18px 40px -15px rgba(15, 23, 42, 0.12);
+  --grid-line: rgba(15, 23, 42, 0.05);
+  --backdrop-opacity: 0.14;
+  --backdrop-overlay: linear-gradient(to bottom, rgba(248, 250, 252, 0.72) 0%, rgba(248, 250, 252, 0.84) 60%, #f8fafc 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Superficies semánticas adaptables a Claro / Oscuro */
+.ibkr-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+  transition: background-color 0.3s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.ibkr-surface-2 {
+  background-color: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+}
+
+.ibkr-text-primary {
+  color: var(--text-primary);
+}
+
+.ibkr-text-secondary {
+  color: var(--text-secondary);
+}
+
+.ibkr-text-muted {
+  color: var(--text-muted);
+}
+
+.ibkr-border {
+  border-color: var(--border-subtle);
+}
+
+/* Fondo arquitectónico con retícula */
+.ibkr-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+/* Fondos Fotográficos Atmosféricos con Dilución Vertical (estilo GTA VI / Maze Bank adaptado a IBKR) */
+.section-backdrop-wrap {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 58%, rgba(0,0,0,0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 58%, rgba(0,0,0,0) 100%);
+}
+
+.section-backdrop-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: var(--backdrop-opacity);
+  transform: scale(1.04);
+  filter: contrast(1.12) saturate(1.15);
+  transition: opacity 0.3s ease;
+}
+
+.section-backdrop-fade {
+  position: absolute;
+  inset: 0;
+  background: var(--backdrop-overlay);
+}
+
+/* Smart Scroll Navbar */
+.ibkr-navbar {
+  background-color: var(--bg-nav);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), padding 0.25s ease, box-shadow 0.25s ease, background-color 0.3s ease;
+}
+
+.ibkr-navbar.navbar-scrolled {
+  box-shadow: 0 12px 35px -10px rgba(0, 0, 0, 0.35);
+}
+
+.ibkr-navbar.navbar-scrolled .navbar-inner {
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+
+.ibkr-navbar.navbar-hidden {
+  transform: translateY(-100%);
+}
+
+/* Enlaces de navegación activos */
+.nav-link-item {
+  position: relative;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+
+.nav-link-item:hover,
+.nav-link-item.active {
+  color: var(--text-primary);
+}
+
+.nav-link-item.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #d81e05, #f97316);
+}
+
+/* Marquesina Financiera (<marquee>) */
+.marquee-bar {
+  background: linear-gradient(90deg, rgba(216, 30, 5, 0.14), rgba(14, 19, 31, 0.92), rgba(216, 30, 5, 0.14));
+  border-bottom: 1px solid var(--border-subtle);
+  color: #f8fafc;
+  overflow: hidden;
+}
+
+html.light .marquee-bar {
+  background: linear-gradient(90deg, #991b1b, #0f172a, #991b1b);
+  color: #ffffff;
+}
+
+.marquee-bar marquee {
+  display: block;
+  padding: 0.48rem 0;
+  font-size: 0.78rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Botón Principal IBKR */
+.btn-ibkr {
+  background: linear-gradient(135deg, #d81e05, #b91803);
+  color: #ffffff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  box-shadow: 0 10px 25px -8px rgba(216, 30, 5, 0.55);
+}
+
+.btn-ibkr:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow: 0 14px 30px -8px rgba(216, 30, 5, 0.7);
+}
+
+/* Tarjetas informativas con elevación */
+.ibkr-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.15rem;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ibkr-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(216, 30, 5, 0.45);
+}
+
+/* Tarjetas 3D Holográficas / Metálicas */
+.holo-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.15s ease-out, box-shadow 0.25s ease;
+}
+
+.holo-glare {
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+/* Carrusel de Inicio */
+.carousel-slide {
+  display: none;
+  animation: fadeSlide 0.5s ease;
+}
+
+.carousel-slide.active {
+  display: block;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0.25;
+    transform: scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Acordeón suave (oculto por completo hasta hacer clic) */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.32s ease, opacity 0.25s ease;
+}
+
+.accordion-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.accordion-item.open .accordion-content {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-item.open .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.accordion-chevron {
+  transition: transform 0.25s ease;
+}
+
+/* Espacio inferior en el footer para que el botón flotante de WhatsApp nunca lo tape */
+footer {
+  padding-bottom: 5.5rem !important;
+}
+
+/* Botón flotante de WhatsApp */
+.whatsapp-float {
+  position: fixed;
+  right: 1.35rem;
+  bottom: 1.35rem;
+  z-index: 45;
+  box-shadow: 0 16px 35px -8px rgba(22, 163, 74, 0.65);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 20px 40px -8px rgba(22, 163, 74, 0.8);
+}
+
+/* Animación highlight al saltar directo a una noticia */
+.news-target-highlight {
+  animation: highlightPulse 2s ease-out;
+}
+
+@keyframes highlightPulse {
+  0% {
+    box-shadow: 0 0 0 4px rgba(216, 30, 5, 0.65);
+  }
+  100% {
+    box-shadow: var(--card-shadow);
+  }
+}
+
+/* Tabla comparativa responsiva */
+.ibkr-table th {
+  background-color: var(--bg-surface-2);
+  color: var(--text-primary);
+}
+
+.ibkr-table td,
+.ibkr-table th {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ibkr-table tbody tr:hover {
+  background-color: rgba(216, 30, 5, 0.05);
+}
+
+/* Scrollbar elegante */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-page);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(216, 30, 5, 0.65);
+}
